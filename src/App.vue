@@ -1,3 +1,7 @@
-<script setup></script>
-<template></template>
-<style scoped></style>
+<script setup>
+import { RouterView } from "vue-router"
+</script>
+
+<template>
+  <RouterView />
+</template>
