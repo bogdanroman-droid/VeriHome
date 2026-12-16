@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
-@theme{
-    --color-brand: #2944c4;
+/* Tema proiectului. Fiecare --color-<nume> devine clase Tailwind:
+   --color-brand dă bg-brand, text-brand, border-brand ...
+   Culorile sunt luate din docs/mockups/. */
+@theme {
+  --color-brand: #1971c2;       /* linkuri și chenare (albastrul din machete) */
+  --color-brand-light: #a5d8ff; /* fundalul butonului (albastrul deschis din machete) */
+}
+
+/* Microsoft Edge pune singur un ochi în câmpurile de parolă (::-ms-reveal) și un X
+   de ștergere (::-ms-clear). Pe ecranul de login apăreau doi ochi: îl ascundem pe al
+   browserului și rămâne doar butonul nostru, cel din LoginView. */
+@layer base {
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
 }
