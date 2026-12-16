@@ -1,49 +1,23 @@
-# Jurnal AI
-
-Propria ta relatare despre cum a fost folosit AI-ul în acest proiect. O scrii tu, nu
-agentul (vezi docs/hard-rules.md). Adaugă o intrare după fiecare sarcină la care ai lucrat
-cu un agent, cât timp îți amintești încă ce s-a întâmplat.
-
-Fiecare intrare răspunde la patru întrebări. A treia, ce a fost verificat, are două
-linii: ce ai verificat tu însuți și ce au verificat testele.
-
-- Generat de AI: ce a produs agentul, pe funcționalități, ce ai cerut și
-  ce furnizor ai folosit.
-- Scris de mine: ce ai scris sau rescris de mână și de ce.
-- Verificat de mine: ce ai verificat tu însuți (ai citit diff-ul, ai rulat aplicația, ai încercat
-  fiecare comportament) și ce ai găsit greșit.
-- Verificat prin teste: ce teste au rulat, cine le-a scris și rezultatul. Un test
-  pe care agentul l-a scris și l-a rulat nu este o verificare făcută de tine: păstrează-l pe această linie.
-- Decis: alegerile pe care le-ai făcut, cu motivul, și propunerile agentului
-  pe care le-ai refuzat.
-
-Intrările vagi nu contează. „Am folosit AI și am verificat totul” nu răspunde la niciuna dintre
-cele patru întrebări.
-
-## Formatul intrării
-
-```
-## AAAA-LL-ZZ: funcționalitate sau sarcină
-- Generat de AI: ...
-- Scris de mine: ...
-- Verificat de mine: ...
-- Verificat prin teste: ...
-- Decis: ...
-```
-
-## Exemplu (șterge-l când adaugi prima intrare)
-
-## 2026-10-09: Pagina de autentificare
-- Generat de AI: pagina de autentificare și testele ei de browser, cu Copilot, pornind de la
-  docs/specs/login.md.
-- Scris de mine: mesajele de eroare; un utilizator nu le-ar fi înțeles pe cele ale agentului.
-- Verificat de mine: am rulat aplicația și am citit diff-ul. Cu un câmp gol,
-  butonul „Conectare” rămânea activ; am cerut o corectură și am verificat din nou.
-- Verificat prin teste: testele Playwright ale agentului, câte unul pentru fiecare linie de comportament:
-  3 au trecut.
-- Decis: am refuzat linkul „Ai uitat parola” propus de agent; specificația
-  îl lasă deoparte deocamdată.
-
 ## Intrări
 
-TODO: prima ta intrare.
+## 2026-12-15: Machete excalidraw
+- Generat de AI: a generat 9 machete pe exaclidraw, care se gasesc in docs/mockups/.
+- Scris de mine: am desenat de mana primele machete doua machete pentru ai face context si pentru a vedea in ce stil vreau ca machetele sa fie factute.
+- Verificat de mine: am deschis machetele in excalidraw si m-am uitat peste ele si le-am pastrat pentru ca este ce am vrut eu sa fie, poate pe viitor putand sa mai apara si alte modificari.
+- Verificat prin teste: nu au fost nevoie de teste pentru acest lucru
+- Decis: am facut acest lucru si am pastrat machetele pentru ca am explicat contextul ai-ului iar el a facut ce am vrut pentru a fi mai eficient si de aceea am pastrat lucrurile
+
+## 2026-12-16: Pagina de login
+- Generat de AI: s-a generat pagina de login avand ca exemplu machetele pe care i le-am dat, 
+- Scris de mine: am desenat de mana primele machete doua machete pentru ai face context si pentru a vedea in ce stil vreau ca machetele sa fie factute.
+- Verificat de mine: am deschis machetele in excalidraw si m-am uitat peste ele si le-am pastrat pentru ca este ce am vrut eu sa fie, poate pe viitor putand sa mai apara si alte modificari.
+- Verificat prin teste: nu au fost nevoie de teste pentru acest lucru
+- Decis: am facut acest lucru si am pastrat machetele pentru ca am explicat contextul ai-ului iar el a facut ce am vrut pentru a fi mai eficient si de aceea am pastrat lucrurile
+
+## 2026-12-16: Doi ochi la campul pentru parola
+- Generat de AI: A gasit cauza pentru care erau doi ochi (ochiul propriu din Edge)
+- Scris de mine: Am indetificat problema si am cerut sa se indetifice de unde vine aceasta
+- Verificat de mine: am intrat pe pagina de login si am vazut problema ca in momentul in care incepeam sa scriu parola mai aparea un ochi (de ascundere a parolei) 
+- Verificat prin teste: yarn build trece iar bin/check este verde
+- Decis: pastram doar ochiul nostru nu mai ca sa nu fie dublicat
+

@@ -15,4 +15,12 @@ Respinse: alternativele luate în calcul și de ce au pierdut.
 
 ## Intrări
 
-TODO: adaugă aici prima decizie.
+## 2026-12-15: Vue Router cu hash history
+Decizie: rutele arata ca /#/home, cu createWebHashHistory.
+De ce: GitHub Pages nu stie rutlele aplicatiei; la refresh pe /home ar da eroare.
+Respinse: createWebHistory, care cere un server configurat
+
+## 2026-12-15: Node si Yarn in Docker
+Decizie:proiectul ruleaza in container, folosind comenzile aferente
+De ce: aceeasi versiune pe orice calculator
+Respins: Node instalat pe sistemul meu de operare
