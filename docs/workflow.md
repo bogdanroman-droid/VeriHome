@@ -1,16 +1,25 @@
-# Flux de lucru
+# Workflow
 
-Cum ajunge o modificare de la o idee la branch-ul principal. Citește asta înainte de a deschide un
-pull request sau de a face o lansare.
+How a change goes from an idea to the main branch. Read this before opening a
+pull request or making a release.
 
-## Pentru fiecare sarcină
+## For each task
 
-1. Scrie sau actualizează specificația în docs/specs/, pornind de la docs/specs/TEMPLATE.md.
-2. Cere-i agentului mai întâi un plan, apoi codul.
-3. Citește diff-ul, rulează proiectul, rulează bin/check.
-4. Scrie ce s-a întâmplat în docs/ai-log.md.
-5. Fă commit, push, deschide un pull request.
+1. Write or update the spec in docs/specs/, starting from docs/specs/TEMPLATE.md.
+2. Ask the agent for a plan first, then the code.
+3. Read the diff, run the project, run bin/check (docs/testing.md).
+4. Write what happened in docs/ai-log.md.
+5. Commit and push.
 
-## Lansări
+## Releases
 
-TODO: cum se lansează sau se publică (deploy) o versiune, dacă proiectul are acest pas.
+Publishing is automatic: every push to main runs the workflow in
+.github/workflows/, which publishes dist/ on GitHub Pages.
+
+- One-time setup on GitHub: Settings > Pages > Source: GitHub Actions.
+- Address: https://bogdanroman-droid.github.io/VeriHome/
+- After a push: on GitHub, the Actions tab shows the run; when it is green,
+  open the address at 1280 px and at 375 px.
+- vite.config.js keeps `base: ""`, so the built files load from the /VeriHome/ folder.
+
+The workflow does not build the app yet: see docs/state.md.
