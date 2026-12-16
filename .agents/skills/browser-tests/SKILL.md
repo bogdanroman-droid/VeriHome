@@ -1,23 +1,23 @@
 ---
 name: browser-tests
-description: Writes and runs the Playwright tests for a spec in docs/specs/, one test per Behavior line, following docs/testing.md. Use when the user asks to test a feature or to check that it works. A test rewritten to pass hides a broken feature.
+description: Scrie și rulează testele Playwright pentru o specificație din docs/specs/, câte un test pentru fiecare linie din Comportament, după docs/testing.md. Folosește-l când utilizatorul cere să testezi o funcționalitate sau să verifici că merge. Un test rescris ca să treacă ascunde o funcționalitate stricată.
 ---
 
-# Browser tests for a spec
+# Teste de browser pentru o specificație
 
-**A failing test is reported, never rewritten to pass.** Do not change
-the app either: report what is wrong and stop.
+**Un test care pică se raportează, nu se rescrie ca să treacă.** Nu modifica
+nici aplicația: raportează ce e greșit și oprește-te.
 
-Copy this checklist into your reply and tick it as you go:
+Copiază această listă în răspunsul tău și bifeaz-o pe măsură ce avansezi:
 
-- [ ] 1. Read docs/testing.md (Browser tests) and the spec,
-         docs/specs/<feature>.md. No spec → say so and stop.
-- [ ] 2. Playwright not installed yet → show the install commands
-         from docs/testing.md and wait for approval (a new dependency).
-- [ ] 3. Write tests/<feature>.spec.js: one test per Behavior line,
-         named after it, as docs/testing.md says.
-- [ ] 4. Does every Behavior line have its test, with an expect that
-         fails when the behavior is broken? No → back to 3.
-- [ ] 5. Run the tests with the command in docs/testing.md.
-- [ ] 6. Report per Behavior line: passed or failed. For each failure:
-         Expected, Received, and what in the app looks wrong.
+- [ ] 1. Citește docs/testing.md (Teste de browser) și specificația,
+         docs/specs/<funcționalitate>.md. Nu există specificație → spune asta și oprește-te.
+- [ ] 2. Playwright nu e instalat încă → arată comenzile de instalare
+         din docs/testing.md și așteaptă aprobarea (e o dependență nouă).
+- [ ] 3. Scrie tests/<funcționalitate>.spec.js: câte un test pentru fiecare linie din
+         Comportament, numit după ea, cum spune docs/testing.md.
+- [ ] 4. Are fiecare linie din Comportament testul ei, cu un expect care
+         pică atunci când comportamentul e stricat? Nu → înapoi la 3.
+- [ ] 5. Rulează testele cu comanda din docs/testing.md.
+- [ ] 6. Raportează pentru fiecare linie din Comportament: a trecut sau a picat. Pentru
+         fiecare eșec: ce se aștepta, ce s-a primit și ce pare greșit în aplicație.

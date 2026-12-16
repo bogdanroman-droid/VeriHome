@@ -1,31 +1,31 @@
 ---
 name: unit-tests
-description: Writes and runs unit tests for the functions in js/ with node:test, following docs/testing.md. Use when the user asks for unit tests or changes a function in js/. A test bent to match the code hides the bug it should catch.
+description: Scrie și rulează teste unitare pentru funcțiile din js/ cu node:test, după docs/testing.md. Folosește-l când utilizatorul cere teste unitare sau modifică o funcție din js/. Un test îndoit ca să se potrivească cu codul ascunde bug-ul pe care ar trebui să-l prindă.
 ---
 
-# Unit tests for js/
+# Teste unitare pentru js/
 
-**Test the code as it is; never change it to make a test pass.**
+**Testează codul așa cum e; nu-l modifica niciodată ca să treacă un test.**
 
-Copy this checklist into your reply and tick it as you go:
+Copiază această listă în răspunsul tău și bifeaz-o pe măsură ce avansezi:
 
-- [ ] 1. Read docs/testing.md. No "Unit tests" section → propose the one
-         below, wait for approval, write it there (back to 1).
-- [ ] 2. Can each function be loaded in Node as it is: exported, and
-         not touching document or window when the file loads?
-         No → stop. Say which small change would make it testable;
-         the human decides, and it goes in docs/decisions.md.
-- [ ] 3. Write tests/unit/<file>.unit.js with node:test and
-         node:assert/strict: the normal case, empty input, an edge case.
-- [ ] 4. Run the command from docs/testing.md.
-- [ ] 5. Report: passed, failed and what is not tested, and why. For
-         each failure: the function, the input, expected, received.
+- [ ] 1. Citește docs/testing.md. Nu are secțiunea „Teste unitare” → propune-o pe
+         cea de mai jos, așteaptă aprobarea, scrie-o acolo (înapoi la 1).
+- [ ] 2. Poate fi încărcată fiecare funcție în Node așa cum e: exportată și
+         fără să atingă document sau window când se încarcă fișierul?
+         Nu → oprește-te. Spune ce mică schimbare ar face-o testabilă;
+         omul decide, iar decizia merge în docs/decisions.md.
+- [ ] 3. Scrie tests/unit/<fișier>.unit.js cu node:test și
+         node:assert/strict: cazul normal, intrarea goală, un caz limită.
+- [ ] 4. Rulează comanda din docs/testing.md.
+- [ ] 5. Raportează: ce a trecut, ce a picat și ce nu e testat, și de ce. Pentru
+         fiecare eșec: funcția, intrarea, ce se aștepta, ce s-a primit.
 
-The section for docs/testing.md:
+Secțiunea pentru docs/testing.md:
 
-    ## Unit tests
-    - Tests live in tests/unit/, named <file>.unit.js, with node:test
-      (built into Node: no dependency).
-    - Run: node --test "tests/unit/*.unit.js"
+    ## Teste unitare
+    - Testele stau în tests/unit/, numite <fișier>.unit.js, cu node:test
+      (inclus în Node: fără dependență).
+    - Rulare: node --test "tests/unit/*.unit.js"
 
-Not *.test.js or *.spec.js: Playwright runs every file with those names.
+Nu *.test.js sau *.spec.js: Playwright rulează orice fișier cu aceste nume.

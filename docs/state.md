@@ -1,32 +1,35 @@
-# State
+# Stare
 
-The agent reads this file first, in every session. Keep it short and current:
-it replaces the question "what were we doing?" at the start of every conversation.
+Agentul citește acest fișier primul, în fiecare sesiune. Păstrează-l scurt și actualizat:
+el înlocuiește întrebarea „ce făceam?” de la începutul fiecărei conversații.
 
-Update it at the end of a working session. Delete what is done.
+Actualizează-l la sfârșitul unei sesiuni de lucru. Șterge ce este terminat.
 
-## In progress
+## În lucru
 
-- Status 1: at least 3 screens from the mockups in Vue (Login, Home, Favorites
-  proposed), each with its spec in docs/specs/ and its route.
-- At least 5 components in src/components/, with props and emits; the folder is empty.
-- Deployment: .github/workflows/static.yml uploads dist/ but never runs
-  `yarn build`, and dist/ is in .gitignore, so GitHub Pages gets nothing.
-- Skills: .agents/skills/ holds the course's example skills unchanged; a skill of
-  this project's own is missing, and AGENTS.md has no line for .agents/skills/.
-- Bootstrap Icons is installed but not imported in src/main.js yet.
-- README.md is still the template's text; it needs the live address.
+- Status 1: cel puțin 3 ecrane din machete în Vue (propuse: Login, Home, Favorite),
+  fiecare cu specificația lui în docs/specs/ și cu ruta lui.
+- Login: construit (LoginView, SocialLoginButton); așteaptă verificarea făcută de om a fiecărei
+  linii din Comportamentul din docs/specs/login.md, la 375 px și la 1280 px.
+- Urmează: specificațiile pentru Home și Favorite.
+- Cel puțin 5 componente în src/components/, cu props și emits; deocamdată 1
+  (SocialLoginButton).
+- Publicarea: .github/workflows/static.yml încarcă dist/, dar nu rulează niciodată
+  `yarn build`, iar dist/ e în .gitignore, deci pe GitHub Pages nu ajunge nimic.
+- Skill-uri: în .agents/skills/ sunt skill-urile-exemplu ale cursului, traduse; lipsește un
+  skill propriu al proiectului, iar AGENTS.md nu are linia pentru .agents/skills/.
+- README.md are încă textul șablonului; îi lipsește adresa aplicației live.
 
-## Open questions
+## Întrebări deschise
 
-- Where do browser tests (Playwright) run? The container is Alpine, where Playwright
-  is hard to install. The owner decides; record it in docs/decisions.md.
-- Which map library and data for Map Explorer and the zone scan (for example Leaflet
-  with OpenStreetMap)? The owner decides before the spec of those screens.
+- Unde rulează testele de browser (Playwright)? Containerul e Alpine, unde Playwright
+  se instalează greu. Decide omul; decizia merge în docs/decisions.md.
+- Ce bibliotecă de hartă și ce date pentru Map Explorer și scanarea zonei (de exemplu Leaflet
+  cu OpenStreetMap)? Decide omul, înainte de specificația acestor ecrane.
 
-## Rejected proposals
+## Propuneri respinse
 
-Things the agent proposed and you refused. Written here, the same proposal does not
-come back in the next session.
+Lucruri pe care agentul le-a propus și tu le-ai refuzat. Dacă le scrii aici, aceeași
+propunere nu mai revine în sesiunea următoare.
 
-- TODO: YYYY-MM-DD: the proposal and why it was refused.
+- TODO: AAAA-LL-ZZ: propunerea și de ce a fost refuzată.

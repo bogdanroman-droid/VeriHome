@@ -1,28 +1,28 @@
 ---
 name: plan-feature
-description: Writes the plan for building a feature from its spec in docs/specs/, with the files it touches, the steps and what it leaves out. Use when the user asks to build, implement or add a feature that has a spec. Code written before the plan is approved is harder to review and drifts from the spec.
+description: Scrie planul de construire a unei funcționalități pornind de la specificația ei din docs/specs/, cu fișierele atinse, pașii și ce rămâne deoparte. Folosește-l când utilizatorul cere să construiești, să implementezi sau să adaugi o funcționalitate care are specificație. Codul scris înainte ca planul să fie aprobat e mai greu de verificat și se îndepărtează de specificație.
 ---
 
-# Planning a feature
+# Planificarea unei funcționalități
 
-**Show the plan and stop: no code until the human approves it.**
+**Arată planul și oprește-te: niciun cod până când omul nu îl aprobă.**
 
-Copy this checklist into your reply and tick it as you go:
+Copiază această listă în răspunsul tău și bifeaz-o pe măsură ce avansezi:
 
-- [ ] 1. Read the spec, docs/specs/<feature>.md. No spec → say so and
-         suggest writing one first; stop. Status still draft → ask
-         whether the human has approved it.
-- [ ] 2. Read what AGENTS.md points to for code: docs/state.md,
+- [ ] 1. Citește specificația, docs/specs/<funcționalitate>.md. Nu există →
+         spune asta și propune să fie scrisă întâi; oprește-te. Statusul e încă
+         „ciornă” → întreabă dacă omul a aprobat-o.
+- [ ] 2. Citește ce indică AGENTS.md pentru cod: docs/state.md,
          docs/hard-rules.md, docs/conventions.md, docs/decisions.md.
-- [ ] 3. Write the plan in the chat: the files to create or change,
-         one line each on why; the steps, in order; what you will not
-         do (from Out of scope).
-- [ ] 4. Does every Behavior line have a step that makes it work?
-         No → back to 3.
-- [ ] 5. Is there a file or a step no Behavior line needs?
-         Yes → take it out (back to 3).
-- [ ] 6. A new library or tool → a question in the plan, not a step.
-- [ ] 7. Show the plan and stop: "Approve it, or tell me what to change."
+- [ ] 3. Scrie planul în chat: fișierele de creat sau de modificat,
+         câte o linie despre motiv; pașii, în ordine; ce nu vei face
+         (din „În afara scopului”).
+- [ ] 4. Are fiecare linie din Comportament un pas care o face să funcționeze?
+         Nu → înapoi la 3.
+- [ ] 5. Există un fișier sau un pas de care nu are nevoie nicio linie din Comportament?
+         Da → scoate-l (înapoi la 3).
+- [ ] 6. O bibliotecă sau o unealtă nouă → o întrebare în plan, nu un pas.
+- [ ] 7. Arată planul și oprește-te: „Aprobă-l sau spune-mi ce să schimb.”
 
-After approval, build what the plan says. A change to the plan is asked
-first, not made.
+După aprobare, construiește ce spune planul. O schimbare a planului se cere
+întâi, nu se face direct.

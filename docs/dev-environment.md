@@ -1,65 +1,65 @@
-# Development environment
+# Mediul de dezvoltare
 
-How to start the project. This is the page the agent must find when asked
-"how do I start the project?".
+Cum se pornește proiectul. Aceasta este pagina pe care agentul trebuie să o găsească atunci
+când este întrebat „cum pornesc proiectul?”.
 
-Node and Yarn run only inside the Docker container, never directly on Windows.
-Git runs on your computer, not in the container.
+Node și Yarn rulează doar în containerul Docker, niciodată direct pe Windows.
+Git rulează pe calculatorul tău, nu în container.
 
-## Requirements
+## Cerințe
 
-- Docker Desktop, with WSL 2 on Windows (docs.docker.com/get-docker).
-  Check: `docker run hello-world` prints "Hello from Docker!".
+- Docker Desktop, cu WSL 2 pe Windows (docs.docker.com/get-docker).
+  Verificare: `docker run hello-world` afișează „Hello from Docker!”.
 - Git.
-- Node.js is not needed on your computer: the container has Node 24.22.1,
-  and Corepack brings Yarn 4.18.1, the version fixed in package.json.
+- Node.js nu trebuie instalat pe calculator: containerul are Node 24.22.1,
+  iar Corepack aduce Yarn 4.18.1, versiunea fixată în package.json.
 
-## Start
+## Pornire
 
-On your computer, in the project folder:
+Pe calculatorul tău, în folderul proiectului:
 
 ```
 docker compose up -d
 docker compose exec app sh
 ```
 
-Inside the container (`/app $`):
+În container (`/app $`):
 
 ```
 yarn install
 yarn dev
 ```
 
-`yarn install` is needed the first time and after every `git pull` that changes
-package.json or yarn.lock. The first `yarn` command asks Corepack to download
-Yarn 4.18.1: answer `Y`.
+`yarn install` e necesar prima dată și după fiecare `git pull` care schimbă
+package.json sau yarn.lock. Prima comandă `yarn` cere ca Corepack să descarce
+Yarn 4.18.1: răspunzi `Y`.
 
-Open http://localhost:5173/. The screens have their own addresses, for example
-http://localhost:5173/#/home (see src/router.js).
+Deschizi http://localhost:5173/. Ecranele au adresele lor, de exemplu
+http://localhost:5173/#/home (vezi src/router.js).
 
-## Other commands (inside the container)
+## Alte comenzi (în container)
 
-| Command | What it does |
+| Comanda | Ce face |
 | --- | --- |
-| `yarn add <package>` | adds a dependency (ask first: docs/hard-rules.md) |
-| `yarn add -D <package>` | adds a development tool |
-| `yarn build` | builds the version to publish, in dist/ |
-| `yarn preview` | serves dist/ at http://localhost:5173/ to check the build |
+| `yarn add <pachet>` | adaugă o dependență (întreabă întâi: docs/hard-rules.md) |
+| `yarn add -D <pachet>` | adaugă o unealtă de dezvoltare |
+| `yarn build` | construiește versiunea de publicat, în dist/ |
+| `yarn preview` | servește dist/ la http://localhost:5173/, ca să verifici build-ul |
 
-From your computer, without opening a shell in the container:
-`docker compose exec app yarn <command>`.
+De pe calculatorul tău, fără să deschizi un terminal în container:
+`docker compose exec app yarn <comanda>`.
 
-## Stop
+## Oprire
 
 ```
-exit                   leaves the container shell (Ctrl+C first stops yarn dev)
-docker compose down    stops and removes the container
+exit                   ieși din terminalul containerului (Ctrl+C oprește întâi yarn dev)
+docker compose down    oprește și șterge containerul
 ```
 
-`docker compose stop` stops the container without removing it. After changing
-.docker/Dockerfile, rebuild with `docker compose build`.
+`docker compose stop` oprește containerul fără să-l șteargă. După o modificare în
+.docker/Dockerfile, reconstruiești imaginea cu `docker compose build`.
 
-## Common problems
+## Probleme frecvente
 
-- localhost:5173 does not answer, but `docker compose ps` shows the container
-  running: `yarn dev` is not started. Open a shell in the container and run it.
+- localhost:5173 nu răspunde, deși `docker compose ps` arată containerul pornit:
+  `yarn dev` nu rulează. Deschide un terminal în container și pornește-l.

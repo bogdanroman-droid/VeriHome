@@ -1,38 +1,38 @@
-# Testing
+# Testare
 
-How to check that something works. Read this before saying it works.
+Cum verifici că ceva funcționează. Citește asta înainte de a spune că funcționează.
 
-## The quick check
+## Verificarea rapidă
 
 ```
 bin/check          macOS, Linux, Git Bash
-bin\check.cmd      Windows (cmd or PowerShell)
+bin\check.cmd      Windows (cmd sau PowerShell)
 ```
 
-bin/check checks the agent setup: AGENTS.md has no placeholder left and stays short,
-every document in docs/ has its line in AGENTS.md and every line points to a file
-that exists, CLAUDE.md and .github/copilot-instructions.md point to AGENTS.md
-instead of copying it.
+bin/check verifică configurarea agentului: AGENTS.md nu mai are niciun loc necompletat
+și rămâne scurt, fiecare document din docs/ are linia lui în AGENTS.md și fiecare
+linie trimite la un fișier care există, CLAUDE.md și .github/copilot-instructions.md
+trimit la AGENTS.md în loc să-l copieze.
 
-## Rules
+## Reguli
 
-- "Done" only after bin/check is green, `yarn build` passes and the behavior was
-  tried by hand in the browser.
-- A failing test is reported, never removed or rewritten to pass.
+- „Gata” se spune doar după ce bin/check e verde, `yarn build` trece și comportamentul
+  a fost încercat manual în browser.
+- Un test care eșuează este raportat, nu eliminat sau rescris ca să treacă.
 
-## The project's tests
+## Testele proiectului
 
-There are no automated tests yet. Before saying a change works:
+Încă nu există teste automate. Înainte să spui că o modificare funcționează:
 
-1. Build in the container; it must end with "built in ...", without errors:
+1. Construiește în container; trebuie să se termine cu „built in ...”, fără erori:
    ```
    docker compose exec app yarn build
    ```
-2. With `yarn dev` running, open the screen at http://localhost:5173/#/<route>.
-3. Try every Behavior line of the screen's spec in docs/specs/.
-4. Check the layout at 375 px and at 1280 px: F12, then Ctrl+Shift+M
-   (device toolbar), and set the width.
-5. Watch the browser console (F12 > Console): no red errors.
+2. Cu `yarn dev` pornit, deschide ecranul la http://localhost:5173/#/<ruta>.
+3. Încearcă fiecare linie din Comportamentul specificației ecranului, din docs/specs/.
+4. Verifică aranjarea la 375 px și la 1280 px: F12, apoi Ctrl+Shift+M
+   (bara de dispozitive), și alegi lățimea.
+5. Urmărește consola browserului (F12 > Console): fără erori roșii.
 
-Browser tests (Playwright) are planned; where they run is still an open question
+Testele de browser (Playwright) sunt planificate; unde rulează e încă o întrebare deschisă
 (docs/state.md).

@@ -1,28 +1,28 @@
 ---
 name: deploy-pages
-description: Publishes the app to GitHub Pages and checks the live page. Use only when the human asks to publish.
+description: Publică aplicația pe GitHub Pages și verifică pagina live. Folosește-l doar când omul cere publicarea.
 disable-model-invocation: true
 ---
 
-# Publishing to GitHub Pages
+# Publicarea pe GitHub Pages
 
-**Commit, push to main, then open the live page and check it.**
-Nothing red goes live, and nothing is pushed with --force.
+**Commit, push pe main, apoi deschide pagina live și verific-o.**
+Nimic roșu nu ajunge live și nimic nu se trimite cu --force.
 
-Copy this checklist into your reply and tick it as you go:
+Copiază această listă în răspunsul tău și bifeaz-o pe măsură ce avansezi:
 
-- [ ] 1. Run bin/check and the tests in docs/testing.md. Anything red
-         → stop and report; publish nothing.
-- [ ] 2. Run git status. A file you did not expect, or anything with a
-         password, key or token → stop and ask.
-- [ ] 3. Commit with a message that says what changed, then
-         git push origin main. Push rejected → report it; do not force.
-- [ ] 4. Wait for the "pages build and deployment" run on GitHub
-         (Actions tab, about a minute). Failed → report it and stop.
-- [ ] 5. Open the live page: https://<user>.github.io/<repo>/login.html
-         (there is no index.html at the root). It shows the old version
-         → wait a minute and reload (back to 5). 404 → ask the human to
-         check Settings › Pages: Deploy from a branch, main, / (root).
-- [ ] 6. Check it like a user: the page and its CSS load, and one
-         Behavior line from the spec works.
-- [ ] 7. Report: the commit, the live address, what you checked.
+- [ ] 1. Rulează bin/check și testele din docs/testing.md. Ceva roșu
+         → oprește-te și raportează; nu publica nimic.
+- [ ] 2. Rulează git status. Un fișier la care nu te așteptai, sau ceva cu o
+         parolă, o cheie sau un token → oprește-te și întreabă.
+- [ ] 3. Fă commit cu un mesaj care spune ce s-a schimbat, apoi
+         git push origin main. Push respins → raportează; nu forța.
+- [ ] 4. Așteaptă rularea „pages build and deployment” pe GitHub
+         (tab-ul Actions, cam un minut). A picat → raportează și oprește-te.
+- [ ] 5. Deschide pagina live: https://<utilizator>.github.io/<repo>/login.html
+         (nu există index.html în rădăcină). Arată versiunea veche
+         → așteaptă un minut și reîncarcă (înapoi la 5). 404 → roagă omul să
+         verifice Settings › Pages: Deploy from a branch, main, / (root).
+- [ ] 6. Verific-o ca un utilizator: pagina și CSS-ul ei se încarcă, iar o
+         linie din Comportamentul specificației funcționează.
+- [ ] 7. Raportează: commit-ul, adresa live, ce ai verificat.

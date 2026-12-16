@@ -1,37 +1,40 @@
-# Conventions
+# Convenții
 
-How code and commits are written here. Read this before writing code or
-making a commit.
+Cum se scrie codul și cum se fac commit-urile aici. Citește asta înainte de a scrie cod sau
+de a face un commit.
 
-## Language
+## Limbă
 
-Code, comments, commit messages and the files in docs/ are written in English.
-The text the user sees in the app is in Romanian.
+- În română: comentariile din cod, fișierele din docs/ (inclusiv specificațiile),
+  skill-urile din .agents/skills/, mesajele de commit și textul pe care îl vede utilizatorul
+  în aplicație.
+- În engleză: numele din cod (variabile, funcții, componente, fișiere), ca în exemplele
+  cursului și ca în Vue însuși (ref, v-model, router.push).
 
-## Code style
+## Stilul codului
 
-- No formatter or linter yet (ESLint and Prettier come at Status 2).
-  .editorconfig sets UTF-8, LF line endings, 2-space indentation.
-- Vue 3 with the Composition API and `<script setup>`, in JavaScript (no TypeScript).
-  Never the Options API (`export default { data() }`): it is turned off in
-  vite.config.js, and a component written that way does not update on screen.
-- Reactive data with `ref()`; read and write it as `.value` in the script.
-- Double quotes, no semicolons, as in the existing files.
-- Styling with Tailwind classes in the template; `<style scoped>` only for what
-  Tailwind cannot do. Colors from the theme (`bg-brand`, `text-brand`).
-- Icons from Bootstrap Icons: `<i class="bi bi-heart"></i>`.
-- Component names have two words, in PascalCase: `HouseCard.vue`, not `Card.vue`.
-  Screens end in `View`: `HomeView.vue`.
-- Every screen works at 375 px and at 1280 px: mobile first, larger screens
-  with the `md:` and `lg:` prefixes.
+- Încă nu există formatter sau linter (ESLint și Prettier vin la Status 2).
+  .editorconfig fixează UTF-8, sfârșit de linie LF, indentare cu 2 spații.
+- Vue 3 cu Composition API și `<script setup>`, în JavaScript (fără TypeScript).
+  Niciodată Options API (`export default { data() }`): e dezactivat în
+  vite.config.js, iar o componentă scrisă așa nu se actualizează pe ecran.
+- Datele reactive cu `ref()`; în script le citești și le scrii ca `.value`.
+- Ghilimele duble, fără punct și virgulă, ca în fișierele existente.
+- Stilurile cu clase Tailwind în template; `<style scoped>` doar pentru ce
+  Tailwind nu poate face. Culorile din temă (`bg-brand`, `text-brand`).
+- Iconițe din Bootstrap Icons: `<i class="bi bi-heart"></i>`.
+- Numele componentelor au două cuvinte, în PascalCase: `HouseCard.vue`, nu `Card.vue`.
+  Ecranele se termină în `View`: `HomeView.vue`.
+- Fiecare ecran funcționează la 375 px și la 1280 px: întâi pentru telefon, apoi ecrane mai mari
+  cu prefixele `md:` și `lg:`.
 
-## Branches
+## Branch-uri
 
-main always builds and is what GitHub Pages shows: every push to main publishes.
-Push only after `bin/check` is green and `yarn build` passes.
+main se construiește întotdeauna și e ce arată GitHub Pages: fiecare push pe main publică.
+Faci push doar după ce `bin/check` e verde și `yarn build` trece.
 
-## Commit messages
+## Mesaje de commit
 
-One line, in the imperative, under 72 characters, saying what changed:
-"Add the login screen", "Fix the deploy workflow". One commit per finished step,
-not one at the end of the day.
+O singură linie, la imperativ, sub 72 de caractere, care spune ce s-a schimbat:
+„Adaugă ecranul de login”, „Repară workflow-ul de publicare”. Câte un commit pentru fiecare
+pas terminat, nu unul singur la sfârșitul zilei.

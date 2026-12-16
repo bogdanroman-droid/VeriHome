@@ -1,23 +1,23 @@
 ---
 name: write-spec
-description: Writes the spec for a new feature in docs/specs/ from docs/specs/TEMPLATE.md, asking the open questions first. Use when the user wants a new feature or asks what a feature should do. Code built without an approved spec drifts from what was asked.
+description: Scrie specificația unei funcționalități noi în docs/specs/, pornind de la docs/specs/TEMPLATE.md, și pune mai întâi întrebările rămase deschise. Folosește-l când utilizatorul vrea o funcționalitate nouă sau întreabă ce ar trebui să facă o funcționalitate. Codul construit fără o specificație aprobată se îndepărtează de ce s-a cerut.
 ---
 
-# Writing a spec
+# Scrierea unei specificații
 
-**Write no code in this task.** The human approves the spec before
-anything is built.
+**Nu scrie cod în această sarcină.** Omul aprobă specificația înainte
+să se construiască ceva.
 
-Copy this checklist into your reply and tick it as you go:
+Copiază această listă în răspunsul tău și bifeaz-o pe măsură ce avansezi:
 
-- [ ] 1. Read docs/specs/TEMPLATE.md, docs/decisions.md and
-         docs/state.md. A decision or a rejected proposal covers this
-         feature → say so and ask before going on.
-- [ ] 2. Ask the questions the request leaves open (at most five).
-         Wait for the answers.
-- [ ] 3. Write docs/specs/<feature>.md with the four sections.
-- [ ] 4. Can every Behavior line be tried in the browser?
-         No → rewrite it (back to 3).
-- [ ] 5. Does Out of scope name what an agent would add unasked?
-         No → add it (back to 3).
-- [ ] 6. Show the spec and stop: "Approve it, or tell me what to change."
+- [ ] 1. Citește docs/specs/TEMPLATE.md, docs/decisions.md și
+         docs/state.md. O decizie sau o propunere respinsă acoperă deja
+         funcționalitatea → spune asta și întreabă înainte să continui.
+- [ ] 2. Pune întrebările pe care cererea le lasă deschise (cel mult cinci).
+         Așteaptă răspunsurile.
+- [ ] 3. Scrie docs/specs/<funcționalitate>.md, cu cele patru secțiuni.
+- [ ] 4. Poate fi încercată în browser fiecare linie din Comportament?
+         Nu → rescrie-o (înapoi la 3).
+- [ ] 5. Numește „În afara scopului” ce ar adăuga un agent fără să i se ceară?
+         Nu → adaugă (înapoi la 3).
+- [ ] 6. Arată specificația și oprește-te: „Aprob-o sau spune-mi ce să schimb.”

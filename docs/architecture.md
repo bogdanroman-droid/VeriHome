@@ -1,42 +1,42 @@
-# Architecture
+# Arhitectură
 
-How the main parts connect. Read this before adding a module or changing how the
-parts talk to each other. It describes the shape, not every file.
+Cum se leagă părțile principale. Citește asta înainte de a adăuga un modul sau de a schimba
+felul în care părțile comunică între ele. Descrie forma, nu fiecare fișier.
 
-## Parts
+## Părți
 
-- index.html: an almost empty page with `<div id="app">`; it loads src/main.js.
-- src/main.js: creates the Vue app, installs the router and mounts it on #app.
-- src/App.vue: the root component; it only shows `<RouterView />`.
-- src/router.js: one route per screen in docs/mockups/, with hash history.
-- src/views/: one screen per route (LoginView, HomeView, ...), named `<Name>View.vue`.
-- src/components/: the blocks that repeat in the mockups (house card, bottom bar,
-  search bar, ...), used by the views.
-- src/style.css: Tailwind and the project theme (`@theme`, the `brand` color).
-- .docker/ and compose.yaml: the development container (Node 24, Yarn 4).
-- .github/workflows/: builds and publishes the app on GitHub Pages.
+- index.html: o pagină aproape goală, cu `<div id="app">`; încarcă src/main.js.
+- src/main.js: creează aplicația Vue, adaugă router-ul și o montează pe #app.
+- src/App.vue: componenta rădăcină; afișează doar `<RouterView />`.
+- src/router.js: câte o rută pentru fiecare ecran din docs/mockups/, cu hash history.
+- src/views/: câte un ecran pentru fiecare rută (LoginView, HomeView, ...), numit `<Nume>View.vue`.
+- src/components/: blocurile care se repetă în machete (cardul de casă, bara de jos,
+  bara de căutare, ...), folosite de ecrane.
+- src/style.css: Tailwind și tema proiectului (`@theme`, culorile `brand`).
+- .docker/ și compose.yaml: containerul de dezvoltare (Node 24, Yarn 4).
+- .github/workflows/: construiește aplicația și o publică pe GitHub Pages.
 
-## How they connect
+## Cum se leagă
 
-- The browser opens index.html, which loads main.js; main.js mounts App.vue.
-- The router reads the address after `#` and puts the matching view in `<RouterView />`.
-  A view moves to another screen with `<RouterLink>` or `router.push()`.
-- A view passes data down to a component with props; the component reports
-  what the user did back up with emits. A component never changes its props.
-- Vite builds everything (plugins: vue, tailwindcss) into dist/; the workflow
-  publishes dist/ on GitHub Pages at every push to main.
+- Browserul deschide index.html, care încarcă main.js; main.js montează App.vue.
+- Router-ul citește adresa de după `#` și pune ecranul potrivit în `<RouterView />`.
+  Un ecran trece la altul cu `<RouterLink>` sau cu `router.push()`.
+- Un ecran trimite date unei componente prin props; componenta anunță înapoi
+  ce a făcut utilizatorul prin emits. O componentă nu își modifică niciodată props-urile.
+- Vite construiește totul (pluginurile vue și tailwindcss) în dist/; workflow-ul
+  publică dist/ pe GitHub Pages la fiecare push pe main.
 
-## Data
+## Date
 
-- No server and no database in semester 1: GitHub Pages serves static files only.
-- Test data (houses, messages) lives in the views as arrays of objects inside `ref()`;
-  each view owns and changes its own data.
-- The login, the AI assistant and the messages are simulated. Nothing secret
-  (API keys, passwords) goes into the front end: everything in it is public.
-- Planned: Pinia for data shared between screens (favorites, filters, the user) at
-  Status 2; a back end with Sequelize and MySQL in semester 2.
+- Fără server și fără bază de date în semestrul 1: GitHub Pages servește doar fișiere statice.
+- Datele de test (case, mesaje) stau în ecrane, ca tablouri de obiecte în `ref()`;
+  fiecare ecran își deține și își modifică propriile date.
+- Login-ul, asistentul AI și mesajele sunt simulate. Nimic secret (chei API,
+  parole) nu intră în frontend: tot ce e acolo este public.
+- Planificat: Pinia pentru datele comune mai multor ecrane (favorite, filtre, utilizatorul),
+  la Status 2; un backend cu Sequelize și MySQL în semestrul 2.
 
-## What does not belong here
+## Ce nu își are locul aici
 
-How to start the project (docs/dev-environment.md) and why a choice was made
+Cum se pornește proiectul (docs/dev-environment.md) și de ce a fost făcută o alegere
 (docs/decisions.md).
