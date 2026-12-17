@@ -29,4 +29,4 @@ src/views/ ecranele, câte unul pe rută · src/components/ blocurile refolosite
 - docs/specs/: specificația, înainte să construiești ceva
 - docs/mockups/: machetele Excalidraw ale celor 11 ecrane, înainte să construiești un ecran
 - docs/ai-log.md: jurnalul AI al omului; citește-l, nu-l edita niciodată
-- .agents/skills/: skillurile pentru acest proiect
+- .agents/skills/: procedurile, câte un folder fiecare; citește descrierea din capul fiecărui SKILL.md și urmează-l pe cel care se potrivește sarcinii
