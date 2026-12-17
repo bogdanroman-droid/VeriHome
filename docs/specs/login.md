@@ -31,12 +31,12 @@ Textul de pe ecran este în română; etichetele din machetă sunt traduse.
 - [x] Dat fiind că am scris o parolă, când apăs pe ochi, văd parola ca text și
       iconița devine un ochi tăiat; când apăs din nou, parola este ascunsă.  
 - [x] Dat fiind că am scris `Bogdan` și `parola123`, când apăs „Login”, ajung pe `#/home`.
-- [ ] Dat fiind că am scris `romanbogdan475@gmail.com` și `parola123`, când apăs „Login”, ajung pe `#/home`. 
-- [ ] Dat fiind că am scris greșit utilizatorul, emailul sau parola, ori am lăsat un câmp gol,
+- [x] Dat fiind că am scris `romanbogdan475@gmail.com` și `parola123`, când apăs „Login”, ajung pe `#/home`. 
+- [x] Dat fiind că am scris greșit utilizatorul, emailul sau parola, ori am lăsat un câmp gol,
       când apăs „Login”, rămân pe ecranul de login și văd cu roșu
       „Email sau parolă greșită”.
-- [ ] Dat fiind că am văzut eroarea, când mă conectez cu contul corect, ajung pe `#/home`.
-- [ ] Dat fiind că sunt în câmpul de parolă, când apăs Enter, se întâmplă același lucru
+- [x] Dat fiind că am văzut eroarea, când mă conectez cu contul corect, ajung pe `#/home`.
+- [x] Dat fiind că sunt în câmpul de parolă, când apăs Enter, se întâmplă același lucru
       ca la apăsarea pe „Login”.
 - [x] Când apăs Google, Facebook sau Gmail, rămân pe ecranul de login și văd
       „Autentificarea cu <nume> va fi disponibilă în curând.”
@@ -47,5 +47,5 @@ Textul de pe ecran este în română; etichetele din machetă sunt traduse.
 
 ## Gata când
 
-- [ ] fiecare linie din Comportament a fost verificată în browser, la 375 px și la 1280 px
-- [ ] `docker compose exec app yarn build` trece și bin/check este verde
+- [x] fiecare linie din Comportament a fost verificată în browser, la 375 px și la 1280 px
+- [x] `docker compose exec app yarn build` trece și bin/check este verde

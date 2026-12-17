@@ -21,3 +21,10 @@
 - Verificat prin teste: yarn build trece iar bin/check este verde
 - Decis: pastram doar ochiul nostru nu mai ca sa nu fie dublicat
 
+## Specificatia pentru ecranul de login
+- Generat de AI: AI a facut specificatia pentru ecranul de login in docs/specs/login.md 
+- Scris de mine: acesta mi-a pus niste intrebari la care am raspuns si astfel am bifat toate lucrurile necesare pe care pagina de login ar fi trebuit sa le contina 
+- Verificat de mine: am verificat daca intrebarile si criteriile specificatiei se aliniaza cu ce vreau eu iar acolo unde a fost nevoie am corectat.
+- Verificat prin teste: specificatia nu are nevoie de teste
+- Decis: login simulat, fara server, google si facebook cand apesi pe ele au mesajul "in curand", pentru ca nu m-am concetrat deocamdata sa fac specializarea aceasta ci m-am concetrat pe alte pagini 
+
