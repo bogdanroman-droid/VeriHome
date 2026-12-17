@@ -7,6 +7,7 @@ import { loadFavoriteIds, saveFavoriteIds } from "../data/favorites.js"
 import TabSwitcher from "../components/TabSwitcher.vue"
 import ListingCard from "../components/ListingCard.vue"
 import BottomNav from "../components/BottomNav.vue"
+import SavedSearchItem from "../components/SavedSearchItem.vue"
 
 const router = useRouter()
 
@@ -15,12 +16,14 @@ const tabs = [
   { id: "searches", label: "Căutări salvate" },
 ]
 
-// Căutările salvate sunt deocamdată doar de test: nu se pot deschide, adăuga sau șterge.
-const savedSearches = [
-  "Apartament 2 camere, Cluj, sub 120.000 €",
-  "Casă cu grădină, Timișoara",
-  "Garaj, Iași, sub 20.000 €",
-]
+// Căutările salvate, de test: un tablou de obiecte ținut în ref(), ca Vue să redeseneze
+// lista când ștergem o căutare. Fiecare are un id, folosit ca :key în v-for.
+// Ștergerea nu se salvează: la reîncărcarea paginii lista pornește din nou de aici.
+const savedSearches = ref([
+  { id: 1, text: "Apartament 2 camere, Cluj, sub 120.000 €" },
+  { id: 2, text: "Casă cu grădină, Timișoara" },
+  { id: 3, text: "Garaj, Iași, sub 20.000 €" },
+])
 
 const activeTab = ref("listings")          // fila afișată (v-model pe TabSwitcher)
 const favoriteIds = ref(loadFavoriteIds()) // id-urile puse la favorite din Home
@@ -65,6 +68,14 @@ const compareSelected = function () {
     return
   }
   router.push({ name: "compare", query: { ids: selectedIds.value.join(",") } })
+}
+
+// Apelată de SavedSearchItem prin „remove”: păstrează toate căutările, în afară de cea cu id-ul primit.
+// filter() face un tablou nou; îl punem în .value, iar Vue redesenează lista.
+const removeSearch = function (id) {
+  savedSearches.value = savedSearches.value.filter(function (search) {
+    return search.id !== id
+  })
 }
 
 const openListing = function (id) {
@@ -113,17 +124,19 @@ const openListing = function (id) {
         </p>
       </template>
 
-      <!-- Fila „Căutări salvate” -->
-      <ul v-else class="space-y-3">
-        <li
-          v-for="search of savedSearches"
-          :key="search"
-          class="flex items-center gap-3 rounded-xl border border-slate-300 bg-white p-3"
-        >
-          <i class="bi bi-search text-slate-500"></i>
-          <span>{{ search }}</span>
-        </li>
-      </ul>
+      <!-- Fila „Căutări salvate”: lista, sau mesajul când le-ai șters pe toate -->
+      <template v-else>
+        <!-- :key="search.id": Vue știe care rând e care, deci la ștergere scoate exact rândul acela -->
+        <ul v-if="savedSearches.length > 0" class="space-y-3">
+          <SavedSearchItem
+            v-for="search of savedSearches"
+            :key="search.id"
+            :search="search"
+            @remove="removeSearch"
+          />
+        </ul>
+        <p v-else class="py-8 text-center text-slate-600">Nu ai căutări salvate.</p>
+      </template>
     </div>
 
     <BottomNav />

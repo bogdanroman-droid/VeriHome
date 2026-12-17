@@ -13,15 +13,13 @@ Actualizează-l la sfârșitul unei sesiuni de lucru. Șterge ce este terminat.
 - Home și Favorite: construite după docs/specs/home.md și docs/specs/favorite.md (aprobate);
   `yarn build` trece. Așteaptă verificarea făcută de om a fiecărei linii din Comportament,
   la 375 px și la 1280 px.
-- Componente în src/components/: 5 (SocialLoginButton, BottomNav, SearchBar, ListingCard,
-  TabSwitcher).
-- Publicarea: reparată local (commit d849152: build în workflow, `base` în Vite, vue-router
-  înapoi în package.json), încă netrimisă pe GitHub. Rămân: `git pull --rebase` (pe GitHub
-  e commit-ul 972a32d, cu un .github/workflows/main.yml de o linie), push, Settings > Pages >
-  Source: GitHub Actions, apoi rularea verde în Actions și site-ul deschis.
-- Skill-uri: în .agents/skills/ sunt skill-urile-exemplu ale cursului, traduse; lipsește un
-  skill propriu al proiectului, iar AGENTS.md nu are linia pentru .agents/skills/.
-- README.md are încă textul șablonului; îi lipsește adresa aplicației live.
+- Componente în src/components/: 6, dintre care 5 cu props și emits (SocialLoginButton,
+  SearchBar, ListingCard, TabSwitcher, SavedSearchItem); BottomNav nu are nevoie de ele.
+- Lista din ref(): căutările salvate de pe Favorite (v-for cu :key pe id, ștergere cu X).
+  Așteaptă verificarea omului: cele 2 linii noi din docs/specs/favorite.md.
+- Publicarea merge: https://bogdanroman-droid.github.io/VeriHome/ (workflow-ul static.yml
+  face build; rularea din Actions e verde din 2026-12-17). Adresa e în README.md.
+- Skill propriu: .agents/skills/project-status, cu punctajul de la Status 1 scris în el.
 
 ## Întrebări deschise
 

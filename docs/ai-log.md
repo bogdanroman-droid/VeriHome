@@ -28,3 +28,25 @@
 - Verificat prin teste: specificatia nu are nevoie de teste
 - Decis: login simulat, fara server, google si facebook cand apesi pe ele au mesajul "in curand", pentru ca nu m-am concetrat deocamdata sa fac specializarea aceasta ci m-am concetrat pe alte pagini 
 
+## 2026-12-17: Specificațiile și ecranele Home și Favorite
+- Generat de AI: Claude Code (Claude Opus 5.5) a scris specificațiile docs/specs/home.md
+  și docs/specs/favorite.md, pornind de la machetele 2 și 10, apoi planul de construire.
+  După aprobare a generat: src/data/listings.js (6 anunțuri de test), src/data/favorites.js
+  (favoritele în localStorage), 6 poze SVG desenate de el în public/images/, componentele
+  BottomNav, SearchBar, ListingCard și TabSwitcher, ecranele HomeView și FavoritesView.
+  A actualizat docs/architecture.md, docs/state.md.
+- Scris de mine: am răspuns la întrebările dinaintea specificației și dinaintea planului.
+  Căutarea am descris-o cu cuvintele mele: caut „casa” dacă vreau o casă, „garaj” dacă
+  vreau un garaj, „apartament” dacă vreau un apartament. Am cerut prima data un plan pentru a vedea ce vrea sa creeze inainte de
+  ai da voi sa scrie cod
+- Verificat de mine: In functie de specificatie am facut mai multe butoane in browser sa vada daca
+tot ce s-a urmarit chiar lucreaza corect.
+- Verificat prin teste: `docker compose exec app yarn build` trece; bin/check e verde
+- Decis:
+  - inimă pe cardurile din Home, iar favoritele rămân după refresh (localStorage, fără
+    Pinia până la Status 2) [de ce?]
+  - căutarea găsește tipul imobilului, dar și titlul și orașul [de ce?]
+  - butonul ☰ arată doar „Meniul va fi disponibil în curând.”, nu un meniu cu legături [de ce?]
+  - fila „Căutări salvate” arată câteva căutări de test, nu un mesaj gol [de ce?]
+  - pozele sunt desene SVG făcute de AI, nu iconițe și nici poze alese de mine [de ce?]
+  - am aprobat specificațiile așa cum erau și planul, inclusiv folderul nou src/data/ [de ce?]

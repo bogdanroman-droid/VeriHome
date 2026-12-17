@@ -13,8 +13,10 @@ căutările salvate, deocamdată o listă de test.
 ## În afara scopului
 
 - Un server sau un cont: favoritele stau doar în localStorage, în acest browser.
-- Căutări salvate reale: lista din fila „Căutări salvate” e fixă, din cod, și nu se
-  poate adăuga, șterge sau deschide nimic din ea.
+- Căutări salvate reale: lista din fila „Căutări salvate” pornește de la o listă de test din
+  cod; nu se poate adăuga sau deschide nimic din ea, iar ștergerea nu se păstrează după
+  reîncărcarea paginii.
+- Confirmarea sau „Anulează” după ștergerea unei căutări salvate.
 - Comparația în sine: butonul doar duce la `#/comparatie` cu anunțurile alese; ecranul
   Comparație are specificația lui.
 - Căutare, filtre sau sortare în lista de favorite.
@@ -48,7 +50,11 @@ Textul de pe ecran este în română; etichetele din machetă sunt traduse.
       ajung pe `#/comparatie?ids=<id1>,<id2>...`, cu id-urile anunțurilor bifate.
 - [ ] Când apăs fila „Căutări salvate”, ea devine activă și văd cel puțin trei căutări de
       test (de exemplu „Apartament 2 camere, Cluj, sub 120.000 €”); butonul „Compară
-      selectate” nu se mai vede. Apăsarea pe o căutare nu face nimic.
+      selectate” nu se mai vede. Apăsarea pe textul unei căutări nu face nimic.
+- [ ] Fiecare căutare salvată are în dreapta un buton X; când îl apăs, căutarea dispare
+      din listă, iar celelalte rămân în aceeași ordine.
+- [ ] Dat fiind că am șters toate căutările salvate, văd „Nu ai căutări salvate.” în locul
+      listei; după reîncărcarea paginii, căutările de test apar din nou.
 - [ ] Dat fiind că sunt pe „Căutări salvate”, când apăs „Anunțuri”, văd din nou favoritele.
 - [ ] Când apăs în bara de jos pe Acasă, AI, Mesaje sau Profil, ajung pe `#/home`,
       `#/ai`, `#/mesaje`, respectiv `#/profil`.
