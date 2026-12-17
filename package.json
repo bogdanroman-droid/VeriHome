@@ -1,5 +1,6 @@
 {
   "packageManager": "yarn@4.18.1",
+  "type": "module",
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.11",
     "vite": "^8.4.0"
@@ -13,6 +14,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "bootstrap-icons": "^1.13.2",
     "tailwindcss": "^4.3.5",
-    "vue": "^3.5.46"
+    "vue": "^3.5.46",
+    "vue-router": "^5.7.1"
   }
 }

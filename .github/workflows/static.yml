@@ -31,12 +31,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # Aceeași versiune de Node ca în container (.docker/Dockerfile)
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # Corepack aduce Yarn 4, versiunea din package.json; --immutable: exact versiunile din yarn.lock
+      - name: Install dependencies
+        run: |
+          corepack enable
+          yarn install --immutable
+      # Construiește aplicația în dist/ (dist/ e în .gitignore, deci nu vine din repo)
+      - name: Build
+        run: yarn build
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
+          # Publică doar aplicația construită
           path: 'dist'
       - name: Deploy to GitHub Pages
         id: deployment
