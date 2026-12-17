@@ -31,6 +31,12 @@ felul în care părțile comunică între ele. Descrie forma, nu fiecare fișier
 - Fără server și fără bază de date în semestrul 1: GitHub Pages servește doar fișiere statice.
 - Datele de test (case, mesaje) stau în ecrane, ca tablouri de obiecte în `ref()`;
   fiecare ecran își deține și își modifică propriile date.
+- Excepția: datele de care au nevoie mai multe ecrane stau în src/data/. Anunțurile de test
+  (src/data/listings.js) sunt o listă fixă, folosită de Home și de Favorite.
+- Favoritele sunt id-uri în localStorage (src/data/favorites.js, cheia `verihome-favorites`).
+  Fiecare ecran le citește când se deschide și le salvează la fiecare schimbare.
+- Pozele de test sunt în public/images/ și se leagă cu `import.meta.env.BASE_URL`,
+  ca să se găsească și pe GitHub Pages.
 - Login-ul, asistentul AI și mesajele sunt simulate. Nimic secret (chei API,
   parole) nu intră în frontend: tot ce e acolo este public.
 - Planificat: Pinia pentru datele comune mai multor ecrane (favorite, filtre, utilizatorul),

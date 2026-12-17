@@ -13,13 +13,14 @@ pull request sau de a face o lansare.
 
 ## Lansări
 
-Publicarea e automată: fiecare push pe main rulează workflow-ul din
-.github/workflows/, care publică dist/ pe GitHub Pages.
+Publicarea e automată: fiecare push pe main rulează .github/workflows/static.yml,
+care instalează Node 24, rulează `yarn install --immutable` și `yarn build`, apoi
+publică dist/ pe GitHub Pages.
 
 - O singură dată, pe GitHub: Settings > Pages > Source: GitHub Actions.
 - Adresa: https://bogdanroman-droid.github.io/VeriHome/
 - După un push: pe GitHub, tab-ul Actions arată rularea; când e verde,
   deschide adresa la 1280 px și la 375 px.
 - vite.config.js păstrează `base: ""`, ca fișierele construite să se încarce din folderul /VeriHome/.
-
-Workflow-ul încă nu construiește aplicația: vezi docs/state.md.
+- `yarn install --immutable` pică dacă yarn.lock nu se potrivește cu package.json: după ce
+  schimbi package.json, rulează `yarn install` în container și pune și yarn.lock în commit.

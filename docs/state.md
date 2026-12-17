@@ -9,13 +9,16 @@ Actualizează-l la sfârșitul unei sesiuni de lucru. Șterge ce este terminat.
 
 - Status 1: cel puțin 3 ecrane din machete în Vue (propuse: Login, Home, Favorite),
   fiecare cu specificația lui în docs/specs/ și cu ruta lui.
-- Login: construit (LoginView, SocialLoginButton); așteaptă verificarea făcută de om a fiecărei
-  linii din Comportamentul din docs/specs/login.md, la 375 px și la 1280 px.
-- Urmează: specificațiile pentru Home și Favorite.
-- Cel puțin 5 componente în src/components/, cu props și emits; deocamdată 1
-  (SocialLoginButton).
-- Publicarea: .github/workflows/static.yml încarcă dist/, dar nu rulează niciodată
-  `yarn build`, iar dist/ e în .gitignore, deci pe GitHub Pages nu ajunge nimic.
+- Login: construit și verificat (docs/specs/login.md, toate liniile bifate).
+- Home și Favorite: construite după docs/specs/home.md și docs/specs/favorite.md (aprobate);
+  `yarn build` trece. Așteaptă verificarea făcută de om a fiecărei linii din Comportament,
+  la 375 px și la 1280 px.
+- Componente în src/components/: 5 (SocialLoginButton, BottomNav, SearchBar, ListingCard,
+  TabSwitcher).
+- Publicarea: reparată local (commit d849152: build în workflow, `base` în Vite, vue-router
+  înapoi în package.json), încă netrimisă pe GitHub. Rămân: `git pull --rebase` (pe GitHub
+  e commit-ul 972a32d, cu un .github/workflows/main.yml de o linie), push, Settings > Pages >
+  Source: GitHub Actions, apoi rularea verde în Actions și site-ul deschis.
 - Skill-uri: în .agents/skills/ sunt skill-urile-exemplu ale cursului, traduse; lipsește un
   skill propriu al proiectului, iar AGENTS.md nu are linia pentru .agents/skills/.
 - README.md are încă textul șablonului; îi lipsește adresa aplicației live.

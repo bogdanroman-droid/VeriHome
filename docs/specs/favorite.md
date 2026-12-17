@@ -1,6 +1,6 @@
 # Favorite
 
-Status: ciornă · Responsabil: Bogdan
+Status: aprobată · Responsabil: Bogdan
 
 Ecranul 10 din docs/mockups/. Ruta: `#/favorite` (FavoritesView).
 

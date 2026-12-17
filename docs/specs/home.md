@@ -1,6 +1,6 @@
 # Home
 
-Status: ciornă · Responsabil: Bogdan
+Status: aprobată · Responsabil: Bogdan
 
 Ecranul 2 din docs/mockups/. Ruta: `#/home` (HomeView).
 

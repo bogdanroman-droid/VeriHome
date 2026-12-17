@@ -15,6 +15,11 @@ Respinse: alternativele luate în calcul și de ce au pierdut.
 
 ## Intrări
 
+## 2026-12-17: Favoritele în localStorage, fără Pinia
+Decizie: favoritele sunt o listă de id-uri în localStorage, citită și scrisă de Home și de Favorite prin src/data/favorites.js.
+De ce: rămân după reîncărcarea paginii, fără o bibliotecă nouă; se vede un singur ecran o dată, deci ajunge ca fiecare să le citească la deschidere. Costă: un al doilea tab deschis nu vede schimbările până la reîncărcare.
+Respinse: Pinia acum (planificată la Status 2); favorite doar în memorie (se pierd la refresh); câte o copie a anunțurilor în fiecare ecran (două liste de ținut la fel).
+
 ## 2026-12-15: Vue Router cu hash history
 Decizie: rutele arata ca /#/home, cu createWebHashHistory.
 De ce: GitHub Pages nu stie rutlele aplicatiei; la refresh pe /home ar da eroare.
